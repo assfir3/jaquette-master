@@ -130,6 +130,7 @@ Les positions des planches d'étiquettes du commerce varient d'une marque à l'a
 - Gabarits DVD (273 × 183 mm), Blu-ray, PS3, PS4/PS5, Switch et personnalisé, tranche réglable, fond perdu 3 mm, marge de sécurité 4 mm (voir Formats de boîtier).
 - Glisser-déposer ou coller (⌘V) une image : elle remplit automatiquement le panneau visé (face, dos, tranche ou tout).
 - Textes (titre face, titre tranche pivoté, résumé au dos), bandes de couleur, calques, aimantation sur les plis et les marges.
+- Sélection multiple (⇧ ou ⌘ + clic, cadre tracé sur le fond, ⌘A) : déplacer, tourner, dupliquer ou supprimer ensemble ; aligner les éléments entre eux ou sur leur panneau, répartir l'espace ; aimantation sur les bords et centres des autres éléments.
 - Indication de la résolution réelle de chaque image à l'impression (dpi).
 - Export : PDF A4 paysage (imprimante maison), PDF avec traits de coupe, PDF format exact, PNG 300 dpi.
 - Thème clair ou sombre (bouton à côté de ↶ ↷), ou automatique comme le système.

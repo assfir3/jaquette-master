@@ -1,6 +1,7 @@
 <script lang="ts">
   import { editor } from './editor.svelte';
   import FillEditor from './FillEditor.svelte';
+  import AlignTools from './AlignTools.svelte';
   import {
     FONTS,
     PANEL_LABELS,
@@ -68,7 +69,22 @@
 </script>
 
 <aside class="panel inspector">
-  {#if !l}
+  {#if editor.selectedIds.length > 1}
+    {@const sel = editor.selectedLayers}
+    <h2>{sel.length} éléments sélectionnés</h2>
+    <AlignTools />
+    <section class="actions">
+      <div class="grid2">
+        <button onclick={() => editor.duplicateLayers(editor.selectedIds)}>Dupliquer</button>
+        <button class="danger" onclick={() => editor.removeLayers(editor.selectedIds)}>Supprimer</button>
+      </div>
+    </section>
+    <div class="tips">
+      <p>Glisse un élément : tous suivent.</p>
+      <p><kbd>⇧</kbd> ou <kbd>⌘</kbd> + clic : ajouter ou retirer un élément</p>
+      <p><kbd>←↑→↓</kbd> déplacer ensemble · <kbd>Échap</kbd> tout désélectionner</p>
+    </div>
+  {:else if !l}
     <h2>Propriétés</h2>
     <p class="empty">Sélectionne un élément sur la jaquette pour le modifier.</p>
     <div class="tips">
@@ -77,11 +93,14 @@
       <p><kbd>←↑→↓</kbd> déplacer de 0,5 mm (<kbd>⇧</kbd> 5 mm)</p>
       <p><kbd>⌥</kbd> pendant le glisser : sans aimantation</p>
       <p><kbd>⌘V</kbd> coller une image copiée depuis le web</p>
+      <p><kbd>⇧</kbd> + clic ou cadre tracé sur le fond : plusieurs éléments · <kbd>⌘A</kbd> tout</p>
     </div>
   {:else}
     <header>
       <input class="name" value={l.name} oninput={(e) => set('name', str(e))} aria-label="Nom de l'élément" />
     </header>
+
+    {#if !l.locked}<AlignTools />{/if}
 
     {#if l.type === 'image' && asset}
       <section>

@@ -361,22 +361,27 @@
       return;
     }
     if (typing) return;
-    const sel = editor.selected;
-    if (!sel) return;
+    if (mod && e.key.toLowerCase() === 'a') {
+      e.preventDefault();
+      editor.selectAll();
+      return;
+    }
+    const ids = editor.selectedIds;
+    if (!ids.length) return;
     if (e.key === 'Delete' || e.key === 'Backspace') {
       e.preventDefault();
-      editor.removeLayer(sel.id);
+      editor.removeLayers(ids);
     } else if (mod && e.key.toLowerCase() === 'd') {
       e.preventDefault();
-      editor.duplicateLayer(sel.id);
+      editor.duplicateLayers(ids);
     } else if (e.key === 'Escape') {
-      editor.selectedId = null;
-    } else if (e.key.startsWith('Arrow') && !sel.locked) {
+      editor.selectedIds = [];
+    } else if (e.key.startsWith('Arrow')) {
       e.preventDefault();
       const step = e.shiftKey ? 5 : 0.5;
       const dx = e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0;
       const dy = e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0;
-      editor.updateLayer(sel.id, { x: sel.x + dx, y: sel.y + dy }, `${sel.id}:nudge`);
+      editor.moveLayers(ids, dx, dy, `${ids.join(',')}:nudge`);
     }
   }
 
@@ -650,8 +655,8 @@
       {/if}
       <ul>
         {#each [...editor.layers].reverse() as l (l.id)}
-          <li class:selected={l.id === editor.selectedId}>
-            <button class="pick" onclick={() => (editor.selectedId = l.id)}>
+          <li class:selected={editor.isSelected(l.id)}>
+            <button class="pick" onclick={(e) => editor.select(l.id, e.shiftKey || e.metaKey || e.ctrlKey)} title="⇧ ou ⌘ + clic : sélection multiple">
               <span class="ic">{layerIcon(l)}</span>
               <span class="nm">{l.name}</span>
               {#if l.locked}<span class="tag">🔒</span>{/if}
